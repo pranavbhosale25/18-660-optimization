@@ -1,0 +1,21 @@
+Problem: l2_quadratic
+At zero the norm term has the entire 64-dimensional Euclidean unit ball as its subdifferential; away from zero its subgradient is unique.
+Dimension: 64
+Device: cpu:0; dtype: float64; JAX: 0.12.1
+Samples per iterate: 32; initial sample variance: 0.93892
+Each sampled vector is a subgradient at the same point; convex combinations remain valid.
+Gaps use the analytic optimum evaluated in the chosen dtype; tiny negative gaps are rounding error.
+
+Policy                 best gap     average gap    final gap      compile+s     warm ms
+constant                -3.553e-15        0.1272   -1.776e-15       1.0906     21.5365
+horizon                    0.02945         4.239      0.02945       1.0545     19.3971
+inverse_sqrt            -3.553e-15        0.2888    1.776e-15       0.9593     17.7489
+polyak_exact              0.001349         6.346     0.001349       0.9586     17.6928
+
+Aggregation comparison using the same exact-Polyak policy and key:
+  mean            final gap = 0.00134894
+  minimum_norm    final gap = 0.00170545
+
+Batched 8 independent runs: 215.0701 ms warm; best gaps [0.00906783 0.0090622  0.00905703 0.00906644 0.00906651 0.0090644
+ 0.00906542 0.00906408]
+Wrote ../../results/implementation/demo_l2.json

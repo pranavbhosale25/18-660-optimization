@@ -1,0 +1,19 @@
+{
+  "example": "synthetic_sparse_inverter_dispatch",
+  "dtype": "float64",
+  "device": "cpu:0",
+  "sweeps": 300,
+  "num_inverters": 10,
+  "active_inverters": 5,
+  "lambda": 0.0022,
+  "initial_objective": 0.008291910867083072,
+  "final_objective": 0.0024295923827961593,
+  "initial_voltage_rms_error": 0.037175060786955615,
+  "final_voltage_rms_error": 0.009794707900996302,
+  "initial_max_voltage": 1.051,
+  "final_max_voltage": 1.0174784418646146,
+  "capability_violation": 0.0,
+  "model_scope": "Synthetic linear sensitivity model; voltage targets are soft, capability bounds are hard.",
+  "compile_and_first_seconds": 0.7298385419999249,
+  "warm_solve_seconds": 0.0008168329950422049
+}

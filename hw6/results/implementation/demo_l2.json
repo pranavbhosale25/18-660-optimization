@@ -1,0 +1,80 @@
+{
+  "problem": "l2_quadratic",
+  "backend": "cpu:0",
+  "dtype": "float64",
+  "jax_version": "0.12.1",
+  "seed": 42,
+  "problem_shape": [
+    64
+  ],
+  "f_star": 14.687273750924824,
+  "steps": 256,
+  "samples": 32,
+  "dimension": 64,
+  "requested_dimension": 64,
+  "initial_sample_variance": 0.9389204121925068,
+  "policy_rows": [
+    {
+      "policy": "constant",
+      "aggregation": "mean",
+      "best_gap": -3.552713678800501e-15,
+      "average_gap": 0.12722536393290618,
+      "final_gap": -1.7763568394002505e-15,
+      "first_call_seconds": 1.0906198330048937,
+      "warm_seconds": 0.02153649998945184
+    },
+    {
+      "policy": "horizon",
+      "aggregation": "mean",
+      "best_gap": 0.029447869995244957,
+      "average_gap": 4.239361566657692,
+      "final_gap": 0.029447869995244957,
+      "first_call_seconds": 1.0544746250088792,
+      "warm_seconds": 0.019397125026443973
+    },
+    {
+      "policy": "inverse_sqrt",
+      "aggregation": "mean",
+      "best_gap": -3.552713678800501e-15,
+      "average_gap": 0.28879148611755845,
+      "final_gap": 1.7763568394002505e-15,
+      "first_call_seconds": 0.9593021250038873,
+      "warm_seconds": 0.01774891698732972
+    },
+    {
+      "policy": "polyak_exact",
+      "aggregation": "mean",
+      "best_gap": 0.0013489441813927527,
+      "average_gap": 6.346327670203898,
+      "final_gap": 0.0013489441813927527,
+      "first_call_seconds": 0.9585587919864338,
+      "warm_seconds": 0.017692833993351087
+    }
+  ],
+  "aggregation_rows": [
+    {
+      "policy": "polyak_exact",
+      "aggregation": "mean",
+      "final_gap": 0.0013489441813927527
+    },
+    {
+      "policy": "polyak_exact",
+      "aggregation": "minimum_norm",
+      "final_gap": 0.001705451655855228
+    }
+  ],
+  "batch": {
+    "size": 8,
+    "warm_seconds": 0.21507012500660494,
+    "best_gaps": [
+      0.009067829359073798,
+      0.00906220093050969,
+      0.00905702935234487,
+      0.00906643914893479,
+      0.009066508813074137,
+      0.009064398370664861,
+      0.009065419521053997,
+      0.009064076991485592
+    ]
+  }
+}

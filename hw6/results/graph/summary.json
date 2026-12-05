@@ -1,0 +1,122 @@
+{
+  "seed": 6606,
+  "trials_per_setting": 10,
+  "solver": "SCS",
+  "eps": 1e-05,
+  "max_iters": 50000,
+  "cvxpy_version": "1.9.4",
+  "summary": [
+    {
+      "n": 80,
+      "a": 3,
+      "b": 1,
+      "successes": 0,
+      "trials": 10,
+      "fraction": 0.0
+    },
+    {
+      "n": 80,
+      "a": 4,
+      "b": 1,
+      "successes": 5,
+      "trials": 10,
+      "fraction": 0.5
+    },
+    {
+      "n": 80,
+      "a": 5,
+      "b": 1,
+      "successes": 10,
+      "trials": 10,
+      "fraction": 1.0
+    },
+    {
+      "n": 80,
+      "a": 6,
+      "b": 1,
+      "successes": 10,
+      "trials": 10,
+      "fraction": 1.0
+    },
+    {
+      "n": 80,
+      "a": 7,
+      "b": 1,
+      "successes": 10,
+      "trials": 10,
+      "fraction": 1.0
+    },
+    {
+      "n": 80,
+      "a": 8,
+      "b": 1,
+      "successes": 10,
+      "trials": 10,
+      "fraction": 1.0
+    },
+    {
+      "n": 80,
+      "a": 9,
+      "b": 1,
+      "successes": 10,
+      "trials": 10,
+      "fraction": 1.0
+    },
+    {
+      "n": 160,
+      "a": 3,
+      "b": 1,
+      "successes": 0,
+      "trials": 10,
+      "fraction": 0.0
+    },
+    {
+      "n": 160,
+      "a": 4,
+      "b": 1,
+      "successes": 4,
+      "trials": 10,
+      "fraction": 0.4
+    },
+    {
+      "n": 160,
+      "a": 5,
+      "b": 1,
+      "successes": 10,
+      "trials": 10,
+      "fraction": 1.0
+    },
+    {
+      "n": 160,
+      "a": 6,
+      "b": 1,
+      "successes": 10,
+      "trials": 10,
+      "fraction": 1.0
+    },
+    {
+      "n": 160,
+      "a": 7,
+      "b": 1,
+      "successes": 10,
+      "trials": 10,
+      "fraction": 1.0
+    },
+    {
+      "n": 160,
+      "a": 8,
+      "b": 1,
+      "successes": 10,
+      "trials": 10,
+      "fraction": 1.0
+    },
+    {
+      "n": 160,
+      "a": 9,
+      "b": 1,
+      "successes": 10,
+      "trials": 10,
+      "fraction": 1.0
+    }
+  ]
+}

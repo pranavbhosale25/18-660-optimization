@@ -1,0 +1,19 @@
+{
+  "example": "synthetic_sparse_two_path_routing",
+  "dtype": "float64",
+  "device": "cpu:0",
+  "sweeps": 300,
+  "num_commodities": 8,
+  "changed_commodities": 2,
+  "lambda": 0.16,
+  "initial_objective": 2.966893076888748,
+  "final_objective": 2.5778386423512187,
+  "initial_max_link_utilization": 1.4733333333333334,
+  "final_max_link_utilization": 0.9580817517551741,
+  "final_max_capacity_excess": 0.0,
+  "minimum_path_flow": 0.0,
+  "demand_conservation_error_inf": 0.0,
+  "model_scope": "Synthetic aggregate corridors; demand/nonnegativity hard, link capacities soft via utilization objective.",
+  "compile_and_first_seconds": 0.562546624976676,
+  "warm_solve_seconds": 0.0004915000172331929
+}

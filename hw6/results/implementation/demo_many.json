@@ -1,0 +1,81 @@
+{
+  "problem": "many_active_max",
+  "backend": "cpu:0",
+  "dtype": "float64",
+  "jax_version": "0.12.1",
+  "seed": 42,
+  "problem_shape": [
+    64
+  ],
+  "f_star": 0.0,
+  "steps": 256,
+  "samples": 64,
+  "dimension": 64,
+  "requested_dimension": 64,
+  "initial_sample_variance": 6.210102545908008e-05,
+  "policy_rows": [
+    {
+      "policy": "constant",
+      "aggregation": "mean",
+      "best_gap": 0.2814516161497682,
+      "average_gap": 1.3009425951177676,
+      "final_gap": 0.2814516161497682,
+      "first_call_seconds": 1.3596860420075245,
+      "warm_seconds": 0.869996416993672
+    },
+    {
+      "policy": "horizon",
+      "aggregation": "mean",
+      "best_gap": 3.0338097892028912,
+      "average_gap": 3.580181210426864,
+      "final_gap": 3.0338097892028912,
+      "first_call_seconds": 1.3689440840098541,
+      "warm_seconds": 0.9049571249925066
+    },
+    {
+      "policy": "inverse_sqrt",
+      "aggregation": "mean",
+      "best_gap": 0.852255324401704,
+      "average_gap": 2.029903390449143,
+      "final_gap": 0.852255324401704,
+      "first_call_seconds": 1.2286694590002298,
+      "warm_seconds": 0.8478327909833752
+    },
+    {
+      "policy": "polyak_exact",
+      "aggregation": "mean",
+      "best_gap": 2.6990426876534894e-12,
+      "average_gap": 0.6641237906025002,
+      "final_gap": 2.6990426876534894e-12,
+      "first_call_seconds": 1.2131829159916379,
+      "warm_seconds": 0.8873594590113498
+    }
+  ],
+  "aggregation_rows": [
+    {
+      "policy": "polyak_exact",
+      "aggregation": "mean",
+      "final_gap": 2.6990426876534894e-12
+    },
+    {
+      "policy": "polyak_exact",
+      "aggregation": "minimum_norm",
+      "final_gap": 2.6990437712577666e-12
+    }
+  ],
+  "pieces": 4096,
+  "batch": {
+    "size": 8,
+    "warm_seconds": 7.123963999998523,
+    "best_gaps": [
+      1.1606946933334727e-13,
+      2.5940644083217074e-13,
+      1.710951525222512e-13,
+      1.3802974088617783e-13,
+      1.6222469361991986e-13,
+      1.4915342464882572e-13,
+      1.8451177138734941e-13,
+      1.9858001661161893e-13
+    ]
+  }
+}

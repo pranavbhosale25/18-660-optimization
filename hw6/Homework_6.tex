@@ -1,0 +1,264 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,enumitem,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{leftmargin=*,itemsep=4pt,topsep=4pt,parsep=0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\input{results/implementation/table.tex}
+\input{results/graph/table.tex}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Homework 6}\par
+Pranav Bhosale \quad $\vert$ \quad 18-660 Optimization \quad $\vert$ \quad December 4, 2026
+\end{center}
+
+\section*{1.1: A fixed random payoff table}
+\textbf{1. Distinct queries have the same reward distribution.}
+\begin{itemize}
+\item A uniform draw from the 16 binary tables makes all four entries independent
+Bernoulli$(1/2)$ random variables. The controller's independent randomness reveals no entries.
+\item Before each new query, condition on the previous observations and the chosen
+unqueried location. That entry is still an independent fair bit, even when its location
+was selected adaptively. Thus, for $r_1,r_2\in\{0,1\}$,
+\[
+ \Pr(R_1=r_1,R_2=r_2)=\tfrac14,\qquad
+ \boxed{\E[\Phi(R_1,R_2)]=\tfrac14\sum_{r_1,r_2\in\{0,1\}}\Phi(r_1,r_2).}
+\]
+This is independent of the controller, provided the queries are distinct.
+\end{itemize}
+
+\textbf{2. Explore versus Exploit when the opponent always plays $j=1$.}
+\begin{itemize}
+\item Write $U=F(1,1)$ and $V=F(2,1)$; these are independent fair bits.
+Both plans first obtain $R_1=U$, so $\E[R_1]=1/2$.
+\item Explore then plays action 2: $R_2=V$, so $\E[R_2]=1/2$.
+Exploit keeps action 1 if $U=1$ and switches otherwise:
+\[
+ R_2=U+(1-U)V,\qquad \E[R_2]=\tfrac12+\tfrac12\cdot\tfrac12=\tfrac34.
+\]
+\end{itemize}
+\begin{center}
+\begin{tabular}{lccc}\toprule
+Plan & First reward & Second reward & Total over two episodes\\\midrule
+Explore & $1/2$ & $1/2$ & $\boxed{1}$\\
+Exploit & $1/2$ & $3/4$ & $\boxed{5/4}$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item The statement does not specify a longer horizon. If Explore continues using
+action 2, its expected reward stays $1/2$ each episode. Exploit's reward stays
+$3/4$ from episode 2 onward, since the table is fixed. Their expected totals over
+$T\ge2$ episodes are then $T/2$ and $1/2+3(T-1)/4$.
+\end{itemize}
+
+\textbf{3. Expected final worst-case champion scores.}
+\begin{itemize}
+\item \textbf{Concentrated:} row 1 is fully known. If its entries are both 1
+(probability $1/4$), choose row 1, whose score is 1. Otherwise choose the unobserved
+row 2, whose conditional expected minimum is $\Pr(F(2,1)=F(2,2)=1)=1/4$.
+\[
+ \boxed{\E[g_F(i^*)]=\tfrac14\cdot1+\tfrac34\cdot\tfrac14=\tfrac7{16}.}
+\]
+\item \textbf{Spread-out:} let $u=F(1,1)$ and $v=F(2,1)$. The two posterior
+expected scores are $u/2$ and $v/2$. At least one is $1/2$ with probability $3/4$;
+both are 0 otherwise. Choosing action 1 on ties gives
+\[
+ \boxed{\E[g_F(i^*)]=\E[\max(u/2,v/2)]=\tfrac34\cdot\tfrac12=\tfrac38.}
+\]
+\item Concentrated is better by $1/16$, despite identical reward-pair distributions.
+The queried locations matter for the final worst-case objective.
+\end{itemize}
+
+\newpage
+\section*{2.1: Projected subgradients}
+\textbf{Implementation.} The five original TODO regions are completed and their comments retained.
+\begin{itemize}
+\item \textbf{$\ell_1$ sampler:} return $\operatorname{sign}(x_i)$ when $x_i\ne0$;
+at each zero coordinate draw independently from $[-1,1]$.
+\item \textbf{Max-affine sampler:} form the exact active set
+$I(x)=\{i:a_i^Tx+b_i=\max_j(a_j^Tx+b_j)\}$. Vertex mode samples one active row
+uniformly. Convex mode normalizes independent exponential draws on the active
+rows and returns their weighted sum. Inactive rows receive zero weight.
+\item \textbf{Combination:} contract only the leading sample axis,
+$\bar g=\sum_i w_i g_i$, retaining the supplied weights and the decision shape.
+\item \textbf{Minimum norm:} let $G$ have flattened samples as rows, and
+$S=G/\max_{ij}|G_{ij}|$, using denominator 1 when $G=0$. Each of 32 inner steps is
+\[
+ w^+=\Pi_{\Delta_m}\!\left(w-\eta S S^T w\right),\qquad
+ \eta=\frac{\texttt{step\_scale}}{\norm{S}_F^2},\quad
+ 0<\texttt{step\_scale}\le1.
+\]
+The gradient is for $\frac12\norm{S^Tw}_2^2$, which has the same minimizers as
+the squared norm in the assignment. Use a safe denominator of 1 if $S=0$.
+Since $\norm{SS^T}_2\le\norm{S}_F^2$, the step is conservative. Projection keeps
+the weights feasible; starting weights are uniform. Combine the original samples at the end.
+\item \textbf{Ball projection:} return $x$ if $\norm{x-c}_2\le r$, otherwise
+$c+r(x-c)/\norm{x-c}_2$. The supplied scaled norm and unit-direction helpers avoid
+overflow and invalid division at the center. All code uses JAX operations.
+\end{itemize}
+
+\textbf{Experiment setup and results.}
+\begin{itemize}
+\item Ran the three required demos, including all $\ell_1$ step-size policies.
+The comparison uses CPU float64, dimension 64, 256 outer iterations, sample
+counts $m\in\{1,8,32,64\}$, and seeds 0, 1, 2. The many-affine problem uses 4096 pieces.
+\item Both methods use the same root keys and exact-Polyak rule with maximum
+step 1. These supplied problems have known optimal values. For each seed,
+runtime is the median of three synchronized warm calls, excluding compilation.
+The table reports mean final gaps and median times across seeds at $m=64$.
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+ & \multicolumn{2}{c}{Final objective gap} & \multicolumn{2}{c}{Warm time (ms)}\\
+Problem & Mean & Minimum norm & Mean & Minimum norm\\\midrule
+\benchmarkrows
+\bottomrule\end{tabular}
+\end{center}
+\begin{itemize}
+\item For $\ell_1$, minimum norm gives a small accuracy improvement on average
+at 64 samples; the dependence on sample count is not monotone. For $\ell_2$,
+increasing samples improves both methods, but mean aggregation has the smaller final gap.
+For many-affine, both reach approximately $2.7\times10^{-12}$ at every sample count.
+\item A smaller sampled direction does not guarantee a better finite-horizon
+objective. Both norm examples have random subgradients at the origin and unique
+subgradients at differentiable later iterates, limiting the scope for aggregation benefits.
+\item With one sample the methods agree. Extra samples cost work and do not
+uniformly improve accuracy; these experiments do not establish a universally better method.
+\end{itemize}
+
+\newpage
+\section*{2.1: Plots and scaling}
+\begin{center}
+\includegraphics[width=0.98\linewidth]{results/implementation/aggregation_comparison.png}
+\end{center}
+{\small Left: mean objective gap across three seeds, with 64 samples. Middle:
+mean final gap versus sample count. Right: median synchronized warm time for a
+complete 256-step solve. Both methods use identical problem data and keys.
+Gaps are floored at $10^{-14}$ only for log plotting.}
+\begin{itemize}
+\item Let $d$ be the number of decision entries. Mean aggregation costs
+$O(md)$ arithmetic and $O(md)$ sample storage. Minimum norm adds 32 iterations,
+each costing $O(md+m\log m)$, including the simplex sort. It uses $O(md+m)$
+working storage and avoids explicitly forming an $m\times m$ Gram matrix.
+\item The many-affine oracle also samples weights for 4096 pieces and forms
+their affine-row combinations. This common cost dominates the small inner
+optimization and explains the similar method runtimes there. Compilation and
+parallel CPU kernels prevent an exact linear timing law at these sizes.
+\item All 143 implementation tests and all 4 application tests passed. One
+additional GPU test was skipped because no usable GPU was available.
+Independent checks enumerate the 16 theory tables and verify application
+gradients, bounds, monotone objectives, and all 33 regularization-path solutions
+against CVXPY/Clarabel; maximum objective disagreement is below $10^{-9}$.
+\end{itemize}
+\newpage
+\section*{3.1: Sparse inverter dispatch}
+\begin{itemize}
+\item The smooth objective is
+$f(q)=\frac12\norm{v^0+Hq-v^{\rm ref}}_2^2+\frac\rho2\norm q_2^2$.
+Its coordinate gradient and curvature are
+\[
+ \nabla_j f(q)=H_{:j}^T(v^0+Hq-v^{\rm ref})+\rho q_j,
+ \qquad L_j=\norm{H_{:j}}_2^2+\rho,\qquad \eta_j=L_j^{-1}.
+\]
+\item One scalar block per inverter applies
+\[
+q_j^+=\operatorname{clip}(\operatorname{soft}(q_j-\eta_j\nabla_j f,\eta_j\lambda),
+-\bar q_j,\bar q_j).
+\]
+Here $\operatorname{soft}(t,\tau)=\operatorname{sign}(t)\max(|t|-\tau,0)$.
+The reported penalty is $\lambda\norm q_1$. The interval enforces capability.
+For this quadratic, the update exactly minimizes the coordinate subproblem.
+\end{itemize}
+\begin{center}
+\includegraphics[width=\linewidth]{results/inverter/inverter_dispatch.png}
+\end{center}
+\begin{itemize}
+\item At $\lambda=0.0022$, 300 sweeps select 5 of 10 inverters. Objective:
+$0.00829191\to0.00242959$; voltage RMS error: $0.0371751\to0.00979471$;
+maximum voltage: $1.051\to1.01748$. Capability violation is zero.
+\item The 15-point sweep from $10^{-4}$ to $0.02$ reduces active inverters
+from 10 to 0 (activity threshold $10^{-6}$). Larger penalties favor fewer
+adjustments at the expense of voltage tracking. Voltage targets remain soft;
+this synthetic linear model imposes no hard voltage limits.
+\end{itemize}
+
+\newpage
+\section*{3.1: Sparse two-path routing}
+\begin{itemize}
+\item Put $M=\operatorname{diag}(c)^{-1}B$ and
+$h=\operatorname{diag}(c)^{-1}\ell_0$. The smooth objective is
+$f(z)=\frac12\norm{h+Mz}_2^2+\frac\rho2\norm z_2^2$, with
+\[
+ \nabla_jf(z)=M_{:j}^T(h+Mz)+\rho z_j,\qquad
+ L_j=\sum_e B_{ej}^2/c_e^2+\rho,\qquad \eta_j=L_j^{-1}.
+\]
+\item One scalar block per commodity applies
+$z_j^+=\operatorname{clip}(\operatorname{soft}(z_j-\eta_j\nabla_jf,
+\eta_j\lambda w_j),-a_j^0,b_j^0)$.
+The reported penalty is $\lambda\sum_jw_j|z_j|$. These bounds give
+$a_j^0+z_j\ge0$, $b_j^0-z_j\ge0$, and their sum stays exactly $d_j$.
+\end{itemize}
+\begin{center}
+\includegraphics[width=\linewidth]{results/routing/sparse_routing.png}
+\end{center}
+\begin{itemize}
+\item At $\lambda=0.16$, 300 sweeps change 2 of 8 commodities. Objective:
+$2.96689\to2.57784$; maximum link utilization: $1.47333\to0.958082$.
+Minimum path flow is 0 and demand-conservation error is 0.
+\item The 18-point sweep from $0.002$ to $1.2$ reduces changed commodities
+from 6 to 0 (threshold $10^{-6}$). Larger penalties discourage reconfiguration;
+larger $w_j$ penalize a commodity's changes more strongly. Link capacities
+normalize the soft congestion objective; satisfying them is not a hard constraint.
+\end{itemize}
+
+\newpage
+\section*{3.2: Recovering a hidden balanced partition}
+\begin{itemize}
+\item The generator randomly permutes $n/2$ labels of each sign. Each unordered
+pair is sampled independently with probability $a\log(n)/n$ within a group
+and $b\log(n)/n$ between groups. Mirror the upper triangle and set the diagonal to zero.
+\item For balanced labels $y\in\{-1,1\}^n$, the matrix $X=yy^T$ is PSD,
+has unit diagonal, and satisfies $X\mathbf1=0$. The score $y^TAy$ favors
+within-group edges. Dropping the rank-one requirement gives the requested SDP:
+\[
+ \max_{X\in\mathbb S^n}\operatorname{tr}(AX)
+ \quad\text{subject to}\quad X\succeq0,\quad X_{ii}=1,\quad X\mathbf1=0.
+\]
+\item CVXPY/SCS solves this directly using tolerance $10^{-5}$ and at most
+50,000 iterations. The recovery function receives only $A$. Sort a leading
+eigenvector of the solution; assign $+1$ to its largest $n/2$ entries and $-1$
+to the rest. When $X=yy^T$, its leading eigenvector is $\pm y/\sqrt n$,
+so this recovers the groups up to their arbitrary names.
+\end{itemize}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{results/graph/exact_recovery.png}
+\end{center}
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}\toprule
+Exact recoveries out of 10 & $a=3$ & 4 & 5 & 6 & 7 & 8 & 9\\\midrule
+\graphrows
+\bottomrule\end{tabular}
+\end{center}
+\begin{itemize}
+\item Used $n\in\{80,160\}$, $b=1$, and ten independent graphs for every
+setting: 140 trials in total, with root seed 6606. A trial succeeds only when
+all labels match the hidden labels up to one global sign flip.
+\item Separation improves recovery: no exact successes at $a=3$, mixed
+success at $a=4$, and 10/10 at every $a\ge5$ for both sizes. These are finite-sample
+fractions in increments of 0.1; ten trials cannot establish a sharp threshold.
+\item All 140 solver statuses were optimal. The largest diagonal error was
+$3.50\times10^{-7}$, largest balance residual $1.89\times10^{-9}$, and lowest
+eigenvalue $-2.33\times10^{-5}$, consistent with approximate numerical feasibility.
+Raw graphs, labels, and per-trial solver diagnostics are included.
+\end{itemize}
+
+\vfill
+\textbf{AI disclosure.} ChatGPT Sol was used to proofread and to help with the code.
+It also assisted with the mathematical derivations, experiments, and preparation of this write-up.
+\end{document}

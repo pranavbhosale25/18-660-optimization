@@ -1,0 +1,152 @@
+{
+  "problem": "l1_quadratic",
+  "backend": "cpu:0",
+  "dtype": "float64",
+  "jax_version": "0.12.1",
+  "seed": 42,
+  "problem_shape": [
+    64
+  ],
+  "f_star": 25.161501637692115,
+  "steps": 256,
+  "samples": 32,
+  "dimension": 64,
+  "requested_dimension": 64,
+  "initial_sample_variance": 5.176787537932108,
+  "policy_rows": [
+    {
+      "policy": "constant",
+      "aggregation": "mean",
+      "best_gap": 0.020944654894950787,
+      "average_gap": 0.14082354537747577,
+      "final_gap": 0.049634727590945005,
+      "first_call_seconds": 0.32288954200339504,
+      "warm_seconds": 0.00243462499929592
+    },
+    {
+      "policy": "horizon",
+      "aggregation": "mean",
+      "best_gap": 1.606272515464358,
+      "average_gap": 6.241250806080327,
+      "final_gap": 1.606272515464358,
+      "first_call_seconds": 0.34605399999418296,
+      "warm_seconds": 0.002607083006296307
+    },
+    {
+      "policy": "inverse_sqrt",
+      "aggregation": "mean",
+      "best_gap": 0.006013603907465637,
+      "average_gap": 0.2784706882652479,
+      "final_gap": 0.022423073752207756,
+      "first_call_seconds": 0.34536958299577236,
+      "warm_seconds": 0.0024321669770870358
+    },
+    {
+      "policy": "polyak_exact",
+      "aggregation": "mean",
+      "best_gap": 0.003962202936492076,
+      "average_gap": 1.0235659883834458,
+      "final_gap": 0.003962202936492076,
+      "first_call_seconds": 0.36923737498000264,
+      "warm_seconds": 0.0024709170102141798
+    },
+    {
+      "policy": "polynomial_p025",
+      "aggregation": "mean",
+      "best_gap": 0.04881915292801864,
+      "average_gap": 0.09447170488356349,
+      "final_gap": 0.05261928677445482,
+      "first_call_seconds": 0.3233010830008425,
+      "warm_seconds": 0.0024341669923160225
+    },
+    {
+      "policy": "harmonic",
+      "aggregation": "mean",
+      "best_gap": 0.009437960123669598,
+      "average_gap": 1.1884748516937904,
+      "final_gap": 0.010424297006775163,
+      "first_call_seconds": 0.32373533298959956,
+      "warm_seconds": 0.0024437090032733977
+    },
+    {
+      "policy": "square_summable",
+      "aggregation": "mean",
+      "best_gap": 0.00254986975595628,
+      "average_gap": 0.3294906178334607,
+      "final_gap": 0.011537457379372285,
+      "first_call_seconds": 0.34669999999459833,
+      "warm_seconds": 0.0024859590048436075
+    },
+    {
+      "policy": "constant_length",
+      "aggregation": "mean",
+      "best_gap": 0.041714273246082456,
+      "average_gap": 0.13810159292587088,
+      "final_gap": 0.10010104566042699,
+      "first_call_seconds": 0.36397220799699426,
+      "warm_seconds": 0.002502249990357086
+    },
+    {
+      "policy": "diminishing_length",
+      "aggregation": "mean",
+      "best_gap": 0.01532608687478998,
+      "average_gap": 0.35408480483496874,
+      "final_gap": 0.018946456105574327,
+      "first_call_seconds": 0.35158133300137706,
+      "warm_seconds": 0.002527540986193344
+    },
+    {
+      "policy": "polyak_estimated",
+      "aggregation": "mean",
+      "best_gap": 13.27028997051551,
+      "average_gap": 15.857963459048516,
+      "final_gap": 13.27028997051551,
+      "first_call_seconds": 0.34298191699781455,
+      "warm_seconds": 0.002476458001183346
+    },
+    {
+      "policy": "adagrad_scalar",
+      "aggregation": "mean",
+      "best_gap": 0.006689379687649932,
+      "average_gap": 0.9489324489275752,
+      "final_gap": 0.031842687724097374,
+      "first_call_seconds": 0.3399930419982411,
+      "warm_seconds": 0.0024714579922147095
+    },
+    {
+      "policy": "strongly_convex",
+      "aggregation": "mean",
+      "best_gap": 0.001572402235904491,
+      "average_gap": 0.27141633869210935,
+      "final_gap": 0.005105555419554264,
+      "first_call_seconds": 0.3301090419990942,
+      "warm_seconds": 0.0024687089899089187
+    }
+  ],
+  "aggregation_rows": [
+    {
+      "policy": "polyak_exact",
+      "aggregation": "mean",
+      "final_gap": 0.003962202936492076
+    },
+    {
+      "policy": "polyak_exact",
+      "aggregation": "minimum_norm",
+      "final_gap": 0.004343401228783961
+    }
+  ],
+  "batch": {
+    "size": 8,
+    "warm_seconds": 0.040038959006778896,
+    "best_gaps": [
+      0.0042435978757033865,
+      0.004521174472415623,
+      0.003906283232904428,
+      0.004438901320948929,
+      0.004327181275606051,
+      0.004420673417687482,
+      0.00416934550974446,
+      0.00467629133150993
+    ]
+  }
+}

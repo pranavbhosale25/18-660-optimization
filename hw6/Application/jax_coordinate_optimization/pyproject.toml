@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jaxcd-composable"
+version = "0.1.0"
+description = "Student applications for composable coordinate optimization in JAX"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [{name = "Carnegie Mellon University"}]
+requires-python = ">=3.10"
+dependencies = ["jax>=0.4.30", "numpy>=1.24"]
+
+[project.optional-dependencies]
+optax = ["optax>=0.2.9"]
+examples = ["matplotlib>=3.7"]
+test = ["pytest>=8"]
+all = ["optax>=0.2.9", "matplotlib>=3.7", "pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["jaxcd*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

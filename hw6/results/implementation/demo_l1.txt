@@ -1,0 +1,29 @@
+Problem: l1_quadratic
+At zero the l1 term has the full [-1,1]^64 subdifferential: infinitely many choices and 2**64 extreme points.
+Dimension: 64
+Device: cpu:0; dtype: float64; JAX: 0.12.1
+Samples per iterate: 32; initial sample variance: 5.17679
+Each sampled vector is a subgradient at the same point; convex combinations remain valid.
+Gaps use the analytic optimum evaluated in the chosen dtype; tiny negative gaps are rounding error.
+
+Policy                 best gap     average gap    final gap      compile+s     warm ms
+constant                   0.02094        0.1408      0.04963       0.3229      2.4346
+horizon                      1.606         6.241        1.606       0.3461      2.6071
+inverse_sqrt              0.006014        0.2785      0.02242       0.3454      2.4322
+polyak_exact              0.003962         1.024     0.003962       0.3692      2.4709
+polynomial_p025            0.04882       0.09447      0.05262       0.3233      2.4342
+harmonic                  0.009438         1.188      0.01042       0.3237      2.4437
+square_summable            0.00255        0.3295      0.01154       0.3467      2.4860
+constant_length            0.04171        0.1381       0.1001       0.3640      2.5022
+diminishing_length         0.01533        0.3541      0.01895       0.3516      2.5275
+polyak_estimated             13.27         15.86        13.27       0.3430      2.4765
+adagrad_scalar            0.006689        0.9489      0.03184       0.3400      2.4715
+strongly_convex           0.001572        0.2714     0.005106       0.3301      2.4687
+
+Aggregation comparison using the same exact-Polyak policy and key:
+  mean            final gap = 0.0039622
+  minimum_norm    final gap = 0.0043434
+
+Batched 8 independent runs: 40.0390 ms warm; best gaps [0.0042436  0.00452117 0.00390628 0.0044389  0.00432718 0.00442067
+ 0.00416935 0.00467629]
+Wrote ../../results/implementation/demo_l1.json

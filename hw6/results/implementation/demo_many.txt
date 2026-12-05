@@ -1,0 +1,21 @@
+Problem: many_active_max
+2048 exactly tied affine branches at the initial point; their convex hull contains infinitely many valid subgradients. Equivalent to linf plus a quadratic.
+Dimension: 64
+Device: cpu:0; dtype: float64; JAX: 0.12.1
+Samples per iterate: 64; initial sample variance: 6.2101e-05
+Each sampled vector is a subgradient at the same point; convex combinations remain valid.
+Gaps use the analytic optimum evaluated in the chosen dtype; tiny negative gaps are rounding error.
+
+Policy                 best gap     average gap    final gap      compile+s     warm ms
+constant                    0.2815         1.301       0.2815       1.3597    869.9964
+horizon                      3.034          3.58        3.034       1.3689    904.9571
+inverse_sqrt                0.8523          2.03       0.8523       1.2287    847.8328
+polyak_exact             2.699e-12        0.6641    2.699e-12       1.2132    887.3595
+
+Aggregation comparison using the same exact-Polyak policy and key:
+  mean            final gap = 2.69904e-12
+  minimum_norm    final gap = 2.69904e-12
+
+Batched 8 independent runs: 7123.9640 ms warm; best gaps [1.16069469e-13 2.59406441e-13 1.71095153e-13 1.38029741e-13
+ 1.62224694e-13 1.49153425e-13 1.84511771e-13 1.98580017e-13]
+Wrote ../../results/implementation/demo_many.json

@@ -32,4 +32,12 @@
 - [Application — Bayesian optimization and learned warm starts](hw5/Application/writeup.md)
 - [Submission ZIP](hw5/Optimization_HW5_Submission.zip)
 
+## Homework 6
+
+- [Complete submission PDF](hw6/output/pdf/Homework_6.pdf)
+- [LaTeX source](hw6/Homework_6.tex)
+- [Setup and reproduction commands](hw6/README.md)
+- [Code, figures, and raw experiment results](hw6/)
+- [Submission ZIP](hw6/Optimization_HW6_Submission.zip)
+
 ChatGPT was used to update this README and to help develop and check the Homework 4 code and solutions.
